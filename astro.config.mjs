@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import csp from "./src/integrations/csp.mjs";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -19,7 +20,8 @@ export default defineConfig({
   // This restores the v6 behaviour, measured, and pinned by tests/e2e/astro-7.spec.ts.
   // See docs/specs/astro-7.md for the ruling.
   compressHTML: true,
-  integrations: [sitemap()],
+  // csp() adds the Content-Security-Policy meta to every built page (SEC-08).
+  integrations: [sitemap(), csp()],
   vite: {
     plugins: [tailwindcss()],
     resolve: { alias: { "@chrome": chrome } },

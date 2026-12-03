@@ -53,6 +53,8 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+// The person's own URL is the home page on every route, not the page being read (WEB-05).
+const homeURL = new URL('/', Astro.site).toString();
 const ogImageURL = new URL('/og-image.png', Astro.site).toString();
 
 const person = {
@@ -60,7 +62,7 @@ const person = {
   '@type': 'Person',
   name: 'Mark Pitt',
   jobTitle: 'Senior .NET & AI Systems Engineer',
-  url: canonicalURL,
+  url: homeURL,
   sameAs: ['https://github.com/markpitt', 'https://linkedin.com/in/markpitt'],
 };
 ---
@@ -68,7 +70,13 @@ const person = {
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <!--
+    {/*
+      SEC-08. GitHub Pages cannot send response headers, so the referrer policy is a meta tag. The
+      Content-Security-Policy meta is not written here: src/integrations/csp.mjs adds it straight
+      after the charset at build time, once it can hash the inline scripts each page carries.
+    */}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {/*
       #26, criterion 12: no flash of the wrong theme on first paint. Blocking, inline and
       synchronous, run as early in <head> as possible so `data-theme` is set on <html> before
       the browser paints anything. This is the site's first executable in-browser JavaScript;
@@ -111,7 +119,7 @@ const person = {
       #43, criterion 2. aria-pressed is never set anywhere in this script. A single cycling
       control has no unpressed siblings to distinguish itself from, so there is nothing for
       it to carry; this is satisfied by absence rather than by displacing another attribute.
-    -->
+    */}
     <script is:inline>
       (function () {
         var STORAGE_KEY = "theme";
@@ -222,7 +230,7 @@ const person = {
     <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
-    <!--
+    {/*
       #41. This file used to carry a rel="preconnect" pair for fonts.googleapis.com and
       fonts.gstatic.com plus a rel="stylesheet" link to Google's css2 endpoint here. Both are
       gone outright rather than replaced with an equivalent tag: the @fontsource/* imports at
@@ -230,13 +238,14 @@ const person = {
       no separate request or origin involved, and the pre-existing build carried no
       rel="preload" for the font files themselves either (checked: the CDN version's own <head>
       never had one), so there is no prior preload behaviour to reproduce here.
-    -->
+    */}
     <title>{title}</title>
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    {/* The 404 page has no address of its own, so no og:url either, as with the canonical link. */}
+    {!notFound && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={ogImageURL} />
 
     <meta name="twitter:card" content="summary_large_image" />
