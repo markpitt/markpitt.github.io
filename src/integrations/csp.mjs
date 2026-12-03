@@ -37,6 +37,10 @@ function isExecutable(attrs) {
   );
 }
 
+/** Where Cloudflare Web Analytics loads its beacon from, and where the beacon reports to. */
+export const CF_BEACON_SCRIPT = "https://static.cloudflareinsights.com";
+export const CF_BEACON_CONNECT = "https://cloudflareinsights.com";
+
 /** The policy for one page, given its built HTML. Exported for the e2e test. */
 export function policyFor(html) {
   const scripts = new Set();
@@ -50,11 +54,13 @@ export function policyFor(html) {
   }
   return [
     "default-src 'self'",
-    ["script-src 'self'", ...[...scripts].sort()].join(" "),
+    // Cloudflare's proxy injects its Web Analytics beacon into every page (cookieless, no storage;
+    // the privacy page says so). Mark chose to allow it rather than switch it off, 03/12/2026.
+    ["script-src 'self'", CF_BEACON_SCRIPT, ...[...scripts].sort()].join(" "),
     ["style-src 'self'", ...[...styles].sort()].join(" "),
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self' ${CF_BEACON_CONNECT}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
