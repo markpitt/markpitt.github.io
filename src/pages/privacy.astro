@@ -1,0 +1,48 @@
+---
+// markpitt.dev/privacy/: what the site records about a visit. Short on purpose, because the
+// answer is short. Added 03/12/2026 with the Cloudflare Web Analytics allowance in the CSP.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Base
+  title="Mark Pitt: Privacy"
+  description="What markpitt.dev records about a visit: no cookies, and Cloudflare's cookieless Web Analytics."
+>
+  <a href="#main" class="skip-link font-mono text-sm font-semibold tracking-widest uppercase"
+    >Skip to content</a
+  >
+  <Nav away />
+  <div class="pt-[67px]"></div>
+  <main id="main" tabindex="-1">
+    <section class="px-6 pt-16 pb-24">
+      <div class="max-w-2xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-8">Privacy</h1>
+        <div class="space-y-5 text-lg leading-relaxed text-muted">
+          <p>
+            This site sets no cookies and stores nothing in your browser, apart from your light or dark
+            theme choice if you pick one. There are no forms, no adverts and no tracking pixels.
+          </p>
+          <p>
+            I use Cloudflare Web Analytics to count visits. It is cookieless: a small script reports the
+            page you viewed, where you came from, your browser and device type and roughly where in the
+            world you are, without identifying you or following you across sites. Cloudflare processes
+            that data for me, under its own
+            <a class="text-accent hover:underline" href="https://www.cloudflare.com/privacypolicy/"
+              >privacy policy</a
+            >. The site is also served through Cloudflare, so its servers see your IP address when they
+            deliver a page, as any web host's would.
+          </p>
+          <p>
+            If you email me, I keep the email to reply to it and for nothing else. Questions about any of
+            this go to <a class="text-accent hover:underline" href="mailto:mark@markpitt.dev"
+              >mark@markpitt.dev</a
+            >.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
