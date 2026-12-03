@@ -29,7 +29,15 @@ const projects = [
     description:
       'The 70 Claude Skills I use, in seven groups: .NET, language best practice, engineering practice, APIs, AI engineering, developer tooling and GCSE revision tutors. Each one was used on real work before it went in.',
     tags: ['Python', 'Claude Code', 'Claude Desktop', 'Skills'],
-    href: 'https://github.com/markpitt/claude-skills',
+    href: '/claude-skills/',
+    badge: null,
+  },
+  {
+    name: 'Claude Overview',
+    description:
+      'Tray app for Windows, Linux and macOS that puts Claude\'s service status, Max plan usage, API credit and the work waiting for you in one place. Open source under MIT.',
+    tags: ['Tauri 2', 'Rust', 'React', 'TypeScript'],
+    href: '/claude-overview/',
     badge: null,
   },
   {
@@ -41,7 +49,7 @@ const projects = [
     badge: 'private',
   },
   {
-    name: 'StanfordACE',
+    name: 'SharpAce',
     description:
       'C#/.NET 10 implementation of the Stanford ACE context engineering paper. ACE treats LLM contexts as evolving playbooks. A three-agent architecture (Generator, Reflector, Curator) accumulates domain heuristics over time. Full stack: .NET Aspire orchestration, PostgreSQL persistence, Blazor monitoring UI.',
     tags: ['C#', '.NET 10', '.NET Aspire', 'Claude API'],
@@ -49,6 +57,9 @@ const projects = [
     badge: 'private',
   },
 ];
+// A card links to the project's own page on markpitt.dev when it has one (same tab), or to
+// its GitHub repository (new tab). WEB-05, 03/12/2026.
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <section id="work" class="py-24 px-6 border-t border-ink/10">
@@ -60,15 +71,25 @@ const projects = [
           <div class="flex items-start justify-between mb-3">
             <h3 class="font-semibold font-mono text-sm">{project.name}</h3>
             {project.href ? (
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="-mt-1 -mr-1 inline-flex size-6 shrink-0 items-center justify-center text-muted group-hover:text-accent transition-colors duration-150 text-base leading-none"
-                aria-label={`View ${project.name} on GitHub (opens in a new tab)`}
-              >
-                ↗
-              </a>
+              isExternal(project.href) ? (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="-mt-1 -mr-1 inline-flex size-6 shrink-0 items-center justify-center text-muted group-hover:text-accent transition-colors duration-150 text-base leading-none"
+                  aria-label={`View ${project.name} on GitHub (opens in a new tab)`}
+                >
+                  ↗
+                </a>
+              ) : (
+                <a
+                  href={project.href}
+                  class="-mt-1 -mr-1 inline-flex size-6 shrink-0 items-center justify-center text-muted group-hover:text-accent transition-colors duration-150 text-base leading-none"
+                  aria-label={`Visit the ${project.name} site`}
+                >
+                  →
+                </a>
+              )
             ) : (
               <span class="text-muted text-xs font-mono">{project.badge ?? 'client'}</span>
             )}
